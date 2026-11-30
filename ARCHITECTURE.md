@@ -10,7 +10,7 @@ Status: draft for review before Phase 2 build begins.
 |---|---|---|
 | Framework | **Next.js 14 (App Router) + TypeScript** | SSR/SSG for SEO-critical B2B pages, built-in Metadata API, `sitemap.ts`/`robots.ts`, route-level code splitting, image optimization — matches Sections 12/13 requirements without extra tooling. |
 | Styling | **Tailwind CSS** on top of a hand-written token layer (`tailwind.config.ts` + CSS variables) | Fast to build a consistent, non-templated system; tokens keep colour/type/spacing centralized per Section 9's "complete colour-token system" requirement. |
-| Motion | **Framer Motion**, used sparingly (hero entrance, scroll reveals, process rail, number count-ups) | Declarative `prefers-reduced-motion` handling; tree-shakes acceptably; avoided for anything decorative. |
+| Motion | **CSS** keyframes and transitions plus small hooks (`components/ui/Reveal.tsx` with `lib/inView.ts`, `lib/useScrollParallax.ts`, `components/forms/StepTransition.tsx`), used sparingly (hero entrance, scroll reveals, process rail, number count-ups, form steps) | Framer Motion was replaced in Batch 1.2 (Stages A–C) and removed as a dependency on 2026-12-01 to cut client JavaScript; `prefers-reduced-motion` is honoured in CSS and in the hooks; avoided for anything decorative. |
 | Fonts | **General Sans** (display/headings) + **Inter** (body/UI), self-hosted via `next/font/local` | Free, self-hostable (no external font request = better CWV), geometric-technical display face avoids the "generic corporate" look; Inter is the most legible workhorse for dense B2B copy. |
 | Forms | Client-side multi-step React state → `POST /api/enquiry` route handler | Route handler is a stub today (validates + logs/email-forwards); shaped so swapping in a real CRM (HubSpot/Zoho/Pipedrive) later is a one-file change, per Section 18. |
 | Content | Local TypeScript data modules (`/content/*.ts`) for categories, process steps, services, capability numbers | No CMS yet. Structured so a headless CMS can replace the data layer later without touching components. |
@@ -222,7 +222,7 @@ Enquiry submissions: `EnquirySubmission` type mirrors the 6 steps + timestamp; t
 - Phase 6: QA pass (responsive, reduced-motion, lighthouse, broken-link/placeholder audit).
 
 **Assumptions made (flag any of these to override):**
-1. Next.js/TypeScript/Tailwind/Framer Motion stack, Vercel-style hosting.
+1. Next.js/TypeScript/Tailwind stack with CSS-based motion (Framer Motion removed 2026-12-01), Vercel-style hosting.
 2. "Ember copper" (`#C9601E`) as the placeholder accent colour, pending a real brand colour.
 3. General Sans + Inter as the placeholder type pairing, pending real brand fonts.
 4. SEO keyword URLs map onto the real category pages rather than existing as separate duplicate pages.

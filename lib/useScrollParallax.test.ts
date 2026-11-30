@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
 import { act, createElement, useRef } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { transform as framerTransform } from "framer-motion";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   PARALLAX_MAX_SCALE,
@@ -31,11 +30,16 @@ describe("parallax maths (unchanged from the Framer Motion version)", () => {
     expect(PARALLAX_MAX_SCALE).toBe(1.15);
   });
 
-  it("values are bit-for-bit identical to Framer Motion's transform() for the same ranges", () => {
+  // Framer Motion's transform() for an input range [0, 1] is a linear mix, from + (to - from) * p. This test compared
+  // against framer-motion 11.18.2 directly (bit-for-bit over these 1001 points) until the dependency was removed on
+  // 2026-12-01; the same formula is kept here so the output stays pinned to the original behaviour.
+  const framerMix = (from: number, to: number, p: number) => from + (to - from) * p;
+
+  it("values are bit-for-bit identical to Framer Motion's linear mix for the same ranges", () => {
     for (let i = 0; i <= 1000; i++) {
       const p = i / 1000;
-      const y = framerTransform(p, [0, 1], [0, 110]);
-      const s = framerTransform(p, [0, 1], [1, 1.15]);
+      const y = framerMix(0, 110, p);
+      const s = framerMix(1, 1.15, p);
       const expected = y === 0 && s === 1 ? "none" : `translateY(${y}px) scale(${s})`;
       expect(parallaxTransform(p)).toBe(expected);
     }

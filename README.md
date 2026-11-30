@@ -1,6 +1,6 @@
 # CanCraft Beverages — Website
 
-Next.js 14 (App Router) + TypeScript + Tailwind CSS + Framer Motion.
+Next.js 14 (App Router) + TypeScript + Tailwind CSS, with CSS-based motion (no animation library).
 
 See [ARCHITECTURE.md](./ARCHITECTURE.md) for the full information architecture and design system,
 and [PRODUCTION_READINESS.md](./PRODUCTION_READINESS.md) for what's required before a real launch.
