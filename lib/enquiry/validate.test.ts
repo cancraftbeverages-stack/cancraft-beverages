@@ -6,6 +6,7 @@ import { launchTimelineOptions } from "@/content/enquiryOptions";
 
 function validPayload(): EnquiryPayload {
   return {
+    enquiryType: "manufacturing",
     project: { category: "energy-drinks", stage: "idea", description: "" },
     formulation: { status: "have-formulation" },
     manufacturing: { canSize: "250", expectedVolume: "", launchTimeline: "" },
@@ -110,6 +111,49 @@ describe("sanitizeEnquiryPayload", () => {
       services: ["Can sourcing", "Not a real service", 123, null],
     });
     expect(result.services).toEqual(["Can sourcing"]);
+  });
+});
+
+describe("INFINITY enquiries (buy or distribute)", () => {
+  const infinity = (): EnquiryPayload => ({ ...validPayload(), enquiryType: "infinity" });
+
+  it("need only the contact details: no category, stage, formulation or can size", () => {
+    const p = { ...emptyEnquiryPayload, enquiryType: "infinity" as const };
+    expect(Object.keys(validateEnquiry(p)).sort()).toEqual(
+      ["contact.company", "contact.email", "contact.name", "contact.phone"].sort(),
+    );
+    expect(validateEnquiry(infinity())).toEqual({});
+  });
+
+  it("still check the message and contact details for hidden characters", () => {
+    const p = infinity();
+    p.project.description = "Shop in Meerut\u0000";
+    expect(Object.keys(validateEnquiry(p))).toEqual(["project.description"]);
+  });
+
+  it("are stored with category 'infinity' and every manufacturing answer dropped", () => {
+    const result = sanitizeEnquiryPayload({
+      ...validPayload(),
+      enquiryType: "infinity",
+      project: { category: "energy-drinks", stage: "idea", description: "Distribute in Lucknow" },
+      services: ["Can sourcing"],
+    });
+    expect(result).toMatchObject({
+      enquiryType: "infinity",
+      project: { category: "infinity", stage: "", description: "Distribute in Lucknow" },
+      formulation: { status: "" },
+      manufacturing: { canSize: "", expectedVolume: "", launchTimeline: "" },
+      services: [],
+      contact: validPayload().contact,
+    });
+    expect(validateEnquiry(result)).toEqual({});
+  });
+
+  it("treat a missing or unknown type as a manufacturing enquiry (older clients, crafted requests)", () => {
+    expect(sanitizeEnquiryPayload(validPayload()).enquiryType).toBe("manufacturing");
+    expect(sanitizeEnquiryPayload({ ...validPayload(), enquiryType: undefined }).enquiryType).toBe("manufacturing");
+    expect(sanitizeEnquiryPayload({ ...validPayload(), enquiryType: "admin" }).enquiryType).toBe("manufacturing");
+    expect(sanitizeEnquiryPayload({ ...validPayload(), enquiryType: "admin" }).project.category).toBe("energy-drinks");
   });
 });
 

@@ -225,7 +225,7 @@ describe("EnquiryForm conversion tracking", () => {
 
     const body = JSON.parse(String((fetchMock.mock.calls[0]![1] as RequestInit).body));
     expect(Object.keys(body).sort()).toEqual(
-      ["attribution", "contact", "formulation", "id", "manufacturing", "project", "services"].sort(),
+      ["attribution", "contact", "enquiryType", "formulation", "id", "manufacturing", "project", "services"].sort(),
     );
     expect(body.id).toMatch(/^[0-9a-f-]{36}$/i);
     const formStart = JSON.parse(sessionStorage.getItem(SESSION_KEY)!).formStart;
@@ -455,5 +455,68 @@ describe("EnquiryForm step transitions (motion allowed)", () => {
     });
     assertOnlyEnquiryApiCalled();
     expect(count(ENQUIRY_SUBMIT_EVENT)).toBe(1);
+  });
+});
+
+describe("EnquiryForm INFINITY enquiries", () => {
+  const stepNames = () => Array.from(container.querySelectorAll("ol li")).map((li) => li.textContent?.trim());
+
+  it("skip the manufacturing steps: Your enquiry, Contact, Review, then submit with type infinity", async () => {
+    respond(200, { ok: true, id: "00000000-0000-4000-8000-000000000002" });
+    await render();
+    expect(heading()).toBe("Beverage / Project");
+    await choose("enquiry-type-infinity");
+    expect(heading()).toBe("Your enquiry");
+    expect(container.querySelector("#project-category-other")).toBeNull(); // no manufacturing questions
+    await pressPrimary("Continue");
+    expect(heading()).toBe("Contact");
+    await type("contact-name", FAKE_CONTACT.name);
+    await type("contact-company", FAKE_CONTACT.company);
+    await type("contact-email", FAKE_CONTACT.email);
+    await type("contact-phone", FAKE_CONTACT.phone);
+    await pressPrimary("Continue");
+    expect(heading()).toBe("Review");
+    expect(container.textContent).toContain("INFINITY (buy or distribute)");
+    expect(container.textContent).not.toContain("Formulation status");
+    await pressPrimary("Submit Project");
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 0));
+    });
+    assertOnlyEnquiryApiCalled();
+    const body = JSON.parse(String((fetchMock.mock.calls[0]! as [string, RequestInit])[1].body));
+    expect(body.enquiryType).toBe("infinity");
+    expect(count(ENQUIRY_SUBMIT_EVENT)).toBe(1);
+  });
+
+  it("Back from Contact returns to Your enquiry, and switching back restores the manufacturing steps", async () => {
+    await render();
+    await choose("enquiry-type-infinity");
+    await pressPrimary("Continue");
+    expect(heading()).toBe("Contact");
+    const back = Array.from(container.querySelectorAll("button")).find((b) => b.textContent?.trim() === "Back")!;
+    await act(async () => back.click());
+    expect(heading()).toBe("Your enquiry");
+    await choose("enquiry-type-manufacturing");
+    expect(heading()).toBe("Beverage / Project");
+    expect(container.querySelector("#project-category-other")).not.toBeNull();
+  });
+
+  it("is pre-selected from /start-your-project?enquiry=infinity (the INFINITY page link)", async () => {
+    window.history.replaceState(null, "", "/start-your-project?enquiry=infinity");
+    try {
+      await render();
+      expect(heading()).toBe("Your enquiry");
+      expect(count(FORM_START_EVENT)).toBe(0); // pre-selection is not a form start
+    } finally {
+      window.history.replaceState(null, "", "/start-your-project");
+    }
+  });
+
+  it("shows three steps in the step indicator for INFINITY and six for manufacturing", async () => {
+    await render();
+    const before = stepNames().length;
+    await choose("enquiry-type-infinity");
+    const after = stepNames().length;
+    expect([before, after]).toEqual([6, 3]);
   });
 });

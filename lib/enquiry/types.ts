@@ -26,7 +26,16 @@ export type LaunchTimeline =
   | "3-6-months"
   | "just-exploring";
 
+/**
+ * What the enquiry is about: making a beverage for the visitor's brand (private label, contract
+ * manufacturing or co-packing), or buying / distributing CanCraft's own INFINITY brand. INFINITY
+ * enquiries skip the manufacturing steps and are stored with category "infinity", so reporting can
+ * separate them without a new database column.
+ */
+export type EnquiryType = "manufacturing" | "infinity";
+
 export type EnquiryPayload = {
+  enquiryType: EnquiryType;
   project: {
     category: string;
     stage: ProjectStage | "";
@@ -51,6 +60,7 @@ export type EnquiryPayload = {
 };
 
 export const emptyEnquiryPayload: EnquiryPayload = {
+  enquiryType: "manufacturing",
   project: { category: "", stage: "", description: "" },
   formulation: { status: "" },
   manufacturing: { canSize: "", expectedVolume: "", launchTimeline: "" },

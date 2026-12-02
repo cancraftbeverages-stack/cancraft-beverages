@@ -47,19 +47,23 @@ const unsupportedCharacters = (label: string) =>
 export function validateEnquiry(payload: EnquiryPayload): EnquiryFieldErrors {
   const errors: EnquiryFieldErrors = {};
 
-  if (!payload.project.category || !categoryValues.has(payload.project.category)) {
-    errors["project.category"] = "Select what you're making.";
-  }
-  if (!payload.project.stage || !stageValues.has(payload.project.stage)) {
-    errors["project.stage"] = "Select your project stage.";
-  }
+  // INFINITY (buy / distribute) enquiries have no manufacturing questions: only the message and
+  // contact details are checked.
+  if (payload.enquiryType !== "infinity") {
+    if (!payload.project.category || !categoryValues.has(payload.project.category)) {
+      errors["project.category"] = "Select what you're making.";
+    }
+    if (!payload.project.stage || !stageValues.has(payload.project.stage)) {
+      errors["project.stage"] = "Select your project stage.";
+    }
 
-  if (!payload.formulation.status || !formulationValues.has(payload.formulation.status)) {
-    errors["formulation.status"] = "Let us know your formulation status.";
-  }
+    if (!payload.formulation.status || !formulationValues.has(payload.formulation.status)) {
+      errors["formulation.status"] = "Let us know your formulation status.";
+    }
 
-  if (!payload.manufacturing.canSize || !canSizeValues.has(payload.manufacturing.canSize)) {
-    errors["manufacturing.canSize"] = "Select a preferred can size (or \"Not decided yet\").";
+    if (!payload.manufacturing.canSize || !canSizeValues.has(payload.manufacturing.canSize)) {
+      errors["manufacturing.canSize"] = "Select a preferred can size (or \"Not decided yet\").";
+    }
   }
 
   // Optional free text: no content rules, only the unsupported-character check.
@@ -139,7 +143,9 @@ export function sanitizeEnquiryPayload(input: unknown): EnquiryPayload {
   const str = (v: unknown, max: number) =>
     typeof v === "string" ? v.slice(0, max) : "";
 
-  return {
+  const sanitized: EnquiryPayload = {
+    // Only the two known types; anything else (or nothing) is a manufacturing enquiry.
+    enquiryType: "manufacturing",
     project: {
       category: str(project.category, 60),
       stage: str(project.stage, 60) as EnquiryPayload["project"]["stage"],
@@ -172,5 +178,17 @@ export function sanitizeEnquiryPayload(input: unknown): EnquiryPayload {
       phone: str(contact.phone, 100),
       additionalInfo: str(contact.additionalInfo, 1000),
     },
+  };
+
+  if (body.enquiryType !== "infinity") return sanitized;
+  // INFINITY: the category is fixed and every manufacturing answer is dropped, so a value left over
+  // from switching type in the form can never be stored or emailed.
+  return {
+    ...sanitized,
+    enquiryType: "infinity",
+    project: { category: "infinity", stage: "", description: sanitized.project.description },
+    formulation: { status: "" },
+    manufacturing: { canSize: "", expectedVolume: "", launchTimeline: "" },
+    services: [],
   };
 }

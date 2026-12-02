@@ -36,6 +36,10 @@ const stepFieldKeys: EnquiryFieldKey[][] = [
   [],
 ];
 
+/** Steps shown for each enquiry type (indexes into stepLabels). INFINITY skips the manufacturing steps. */
+const MANUFACTURING_FLOW = [0, 1, 2, 3, 4, 5];
+const INFINITY_FLOW = [0, 4, 5];
+
 type Status = "idle" | "submitting" | "success" | "error";
 
 export function EnquiryForm() {
@@ -55,6 +59,23 @@ export function EnquiryForm() {
   const summaryRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const hasMountedRef = useRef(false);
+
+  const isInfinity = payload.enquiryType === "infinity";
+  const flow = isInfinity ? INFINITY_FLOW : MANUFACTURING_FLOW;
+  const labelOf = (step: number) =>
+    step === 0 && isInfinity ? "Your enquiry" : (stepLabels[step] ?? "");
+
+  // /start-your-project?enquiry=infinity (the INFINITY page link) pre-selects INFINITY. This is not
+  // a form start: nothing has been typed yet.
+  useEffect(() => {
+    try {
+      if (new URLSearchParams(window.location.search).get("enquiry") === "infinity") {
+        setPayload((p) => ({ ...p, enquiryType: "infinity" }));
+      }
+    } catch {
+      // A malformed URL simply keeps the default type.
+    }
+  }, []);
 
   const currentStepErrorKeys = (stepFieldKeys[currentStep] ?? []).filter((k) => errors[k]);
 
@@ -86,6 +107,12 @@ export function EnquiryForm() {
     }
   }
 
+  function updateEnquiryType(enquiryType: EnquiryPayload["enquiryType"]) {
+    markFormStarted();
+    setPayload((p) => ({ ...p, enquiryType }));
+    // Errors from the other type's questions no longer apply.
+    setErrors({});
+  }
   function updateProject(patch: Partial<EnquiryPayload["project"]>) {
     markFormStarted();
     setPayload((p) => ({ ...p, project: { ...p.project, ...patch } }));
@@ -125,11 +152,11 @@ export function EnquiryForm() {
       keysForStep.forEach((key) => delete next[key]);
       return next;
     });
-    setCurrentStep((s) => Math.min(s + 1, stepLabels.length - 1));
+    setCurrentStep((s) => flow[flow.indexOf(s) + 1] ?? stepLabels.length - 1);
   }
 
   function handleBack() {
-    setCurrentStep((s) => Math.max(s - 1, 0));
+    setCurrentStep((s) => flow[flow.indexOf(s) - 1] ?? 0);
   }
 
   function handleEditStep(stepIndex: number) {
@@ -209,7 +236,15 @@ export function EnquiryForm() {
 
   const renderStep = (step: number) => (
     <>
-      {step === 0 && <StepProject value={payload.project} onChange={updateProject} errors={errors} />}
+      {step === 0 && (
+        <StepProject
+          enquiryType={payload.enquiryType}
+          onEnquiryTypeChange={updateEnquiryType}
+          value={payload.project}
+          onChange={updateProject}
+          errors={errors}
+        />
+      )}
       {step === 1 && (
         <StepFormulation value={payload.formulation} onChange={updateFormulation} errors={errors} />
       )}
@@ -230,7 +265,10 @@ export function EnquiryForm() {
 
   return (
     <form onSubmit={handleFormSubmit} noValidate aria-label="Beverage project enquiry">
-      <StepIndicator steps={stepLabels} currentIndex={currentStep} />
+      <StepIndicator
+        steps={flow.map(labelOf)}
+        currentIndex={Math.max(flow.indexOf(currentStep), 0)}
+      />
 
       <div className="mt-10">
         {currentStepErrorKeys.length > 0 ? (
@@ -254,7 +292,7 @@ export function EnquiryForm() {
           tabIndex={-1}
           className="font-display text-2xl font-medium text-ink-950 focus:outline-none sm:text-3xl"
         >
-          {stepLabels[currentStep]}
+          {labelOf(currentStep)}
         </h2>
 
         <div className="mt-8">

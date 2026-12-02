@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 import {
+  INFINITY_CATEGORY_LABEL,
   canSizeOptions,
   formulationStatusOptions,
   launchTimelineOptions,
@@ -20,12 +21,30 @@ import type { StoredEnquiry } from "./types";
 export type EmailResult = { sent: true } | { sent: false; reason: string };
 
 export function buildNotificationSubject(record: StoredEnquiry): string {
+  if (record.enquiryType === "infinity") return `New INFINITY enquiry (${record.contact.company})`;
   const category = labelFor(projectCategoryOptions, record.project.category);
   return `New beverage enquiry — ${category} (${record.contact.company})`;
 }
 
 /** Plain-text body — the same fields already shown on the Review step. */
 export function buildNotificationBody(record: StoredEnquiry): string {
+  if (record.enquiryType === "infinity") {
+    return [
+      `Enquiry ID: ${record.id}`,
+      `Submitted: ${record.submittedAt}`,
+      "",
+      "ENQUIRY",
+      `About: ${INFINITY_CATEGORY_LABEL}`,
+      `What they're looking for: ${record.project.description || "—"}`,
+      "",
+      "CONTACT",
+      `Name: ${record.contact.name}`,
+      `Company: ${record.contact.company}`,
+      `Email: ${record.contact.email}`,
+      `Phone / WhatsApp: ${record.contact.phone}`,
+      `Additional info: ${record.contact.additionalInfo || "—"}`,
+    ].join("\n");
+  }
   return [
     `Enquiry ID: ${record.id}`,
     `Submitted: ${record.submittedAt}`,

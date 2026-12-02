@@ -28,8 +28,8 @@ export default function InfinityPage() {
         title={company.ownBrand.name}
         supporting={`${company.ownBrand.name} is a CanCraft brand.`}
         actions={
-          <Button href="/start-your-project" size="lg">
-            Start Your Beverage Project
+          <Button href="/start-your-project?enquiry=infinity" size="lg">
+            Enquire About {company.ownBrand.name}
           </Button>
         }
       />

@@ -228,7 +228,8 @@ describe("POST /api/enquiry", () => {
       expect(saved.attribution).toEqual(attribution);
       // The business enquiry fields are exactly what they were without attribution.
       const { id: _a, submittedAt: _b, attribution: _c, ...fields } = saved;
-      expect(fields).toEqual(validBody());
+      // (plus the enquiry type, which defaults to manufacturing when the body has none).
+      expect(fields).toEqual({ enquiryType: "manufacturing", ...validBody() });
     });
 
     it("13. accepts enquiries with no attribution exactly as before (no attribution key stored)", async () => {

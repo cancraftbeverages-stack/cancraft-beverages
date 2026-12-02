@@ -1,4 +1,5 @@
 import {
+  INFINITY_CATEGORY_LABEL,
   canSizeOptions,
   formulationStatusOptions,
   launchTimelineOptions,
@@ -75,6 +76,22 @@ export function StepReview({ payload, onEditStep }: StepReviewProps) {
     },
   ];
 
+  // INFINITY enquiries have no manufacturing answers: show the enquiry and the contact details only.
+  const shown =
+    payload.enquiryType === "infinity"
+      ? [
+          {
+            stepIndex: 0,
+            title: "Your enquiry",
+            rows: [
+              { label: "Enquiry about", value: INFINITY_CATEGORY_LABEL },
+              { label: "What you're looking for", value: payload.project.description || "—" },
+            ],
+          },
+          ...groups.filter((g) => g.stepIndex === 4),
+        ]
+      : groups;
+
   return (
     <div className="space-y-6">
       <p className="text-sm text-steel-600">
@@ -82,7 +99,7 @@ export function StepReview({ payload, onEditStep }: StepReviewProps) {
         submitting.
       </p>
 
-      {groups.map((group) => (
+      {shown.map((group) => (
         <div key={group.title} className="rounded border border-steel-300/60 bg-white/60 p-5">
           <div className="flex items-center justify-between gap-4">
             <h3 className="font-display text-sm font-semibold uppercase tracking-eyebrow text-steel-600">

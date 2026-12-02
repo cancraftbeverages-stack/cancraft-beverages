@@ -8,10 +8,31 @@ import { company } from "./company";
 import { beverageCategories } from "./beverageCategories";
 import type {
   CanSizeChoice,
+  EnquiryType,
   FormulationStatus,
   LaunchTimeline,
   ProjectStage,
 } from "@/lib/enquiry/types";
+
+/**
+ * First question of the form. INFINITY wording is the brand name only (no product descriptor):
+ * the INFINITY page is held, and caffeinated-beverage naming needs legal clearance.
+ */
+export const enquiryTypeOptions: { value: EnquiryType; label: string; description: string }[] = [
+  {
+    value: "manufacturing",
+    label: "Manufacture a beverage",
+    description: "Private label, contract manufacturing or co-packing for your brand.",
+  },
+  {
+    value: "infinity",
+    label: "INFINITY",
+    description: "Buy or distribute INFINITY, a CanCraft brand.",
+  },
+];
+
+/** Label for the stored category of INFINITY enquiries (not a selectable beverage category). */
+export const INFINITY_CATEGORY_LABEL = "INFINITY (buy or distribute)";
 
 export const projectCategoryOptions = [
   ...beverageCategories.map((c) => ({ value: c.slug, label: c.name })),

@@ -14,6 +14,7 @@ const { buildNotificationBody, buildNotificationSubject, sendEnquiryNotification
 
 function sampleRecord(): StoredEnquiry {
   return {
+    enquiryType: "manufacturing",
     project: { category: "energy-drinks", stage: "idea", description: "A test concept." },
     formulation: { status: "have-formulation" },
     manufacturing: { canSize: "250", expectedVolume: "5,000 cans", launchTimeline: "1-3-months" },
@@ -49,6 +50,21 @@ describe("buildNotificationSubject / buildNotificationBody", () => {
     expect(body).not.toContain("super-secret-key-value");
     expect(subject).not.toContain("super-secret-key-value");
     process.env.EMAIL_API_KEY = originalKey;
+  });
+
+  it("labels INFINITY enquiries and leaves out the manufacturing sections", () => {
+    const record: StoredEnquiry = {
+      ...sampleRecord(),
+      enquiryType: "infinity",
+      project: { category: "infinity", stage: "", description: "Distribute in Lucknow" },
+    };
+    expect(buildNotificationSubject(record)).toBe("New INFINITY enquiry (Test Co)");
+    const body = buildNotificationBody(record);
+    expect(body).toContain("About: INFINITY (buy or distribute)");
+    expect(body).toContain("Distribute in Lucknow");
+    expect(body).toContain("jane@example.com");
+    expect(body).not.toContain("FORMULATION");
+    expect(body).not.toContain("MANUFACTURING");
   });
 });
 

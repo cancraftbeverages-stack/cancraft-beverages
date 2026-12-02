@@ -11,6 +11,7 @@ import type { StoredEnquiry } from "./types";
 
 function sampleRecord(id = "2f0e6f1a-4b8b-4c1a-9c2e-1a2b3c4d5e6f"): StoredEnquiry {
   return {
+    enquiryType: "manufacturing",
     project: { category: "energy-drinks", stage: "idea", description: "" },
     formulation: { status: "have-formulation" },
     manufacturing: { canSize: "250", expectedVolume: "", launchTimeline: "" },
