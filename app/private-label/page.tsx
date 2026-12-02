@@ -18,6 +18,9 @@ import { pageMetadata } from "@/lib/seo";
 // approved private-label positioning. Held and omitted: "Two ways to start" (engagement models),
 // packaging/cans, trial batches, formulation/sample and dispatch steps, "What you own and decide"
 // (labelling review), formulation-development and ownership FAQs, carbonated non-caffeinated scope.
+// SEO Phase 2 (2026-12-02): two sections of GENERAL buyer guidance added (private label vs white label
+// vs contract manufacturing; what to have ready) and one general FAQ. They make no new statement about
+// CanCraft; every held item above is still omitted.
 export const metadata: Metadata = pageMetadata({
   absoluteTitle: "Private Label Beverage Manufacturer in India | CanCraft",
   description:
@@ -83,24 +86,53 @@ export default function PrivateLabelPage() {
         />
       </ContentSection>
 
-      <ContentSection title="Private label or contract manufacturing?" tone="paper-alt">
+      <ContentSection title="Before you start: what to have ready" tone="paper-alt">
+        <p>
+          You do not need everything on day one, but a clear brief makes the first conversation much
+          more useful:
+        </p>
+        <BulletList
+          items={[
+            "The beverage: category, flavour direction and who it is for",
+            "Your brand: name, positioning and whether label artwork exists yet",
+            "The pack: the can or bottle size you have in mind",
+            "Volume: what you expect to sell in the first months",
+            "Price and channel: your target retail price and where you will sell",
+            "Timing: when you want to launch",
+          ]}
+        />
+      </ContentSection>
+
+      <ContentSection title="Private label, white label and contract manufacturing">
+        <p>
+          <strong className="font-medium text-ink-950">Private label</strong> means a manufacturer
+          produces a beverage that you sell under your own brand.{" "}
+          <strong className="font-medium text-ink-950">White label</strong> usually means an existing
+          product that several brands sell with their own labels, with little or no change to the
+          drink itself. <strong className="font-medium text-ink-950">Contract manufacturing</strong>{" "}
+          means a manufacturer produces your own tested formulation to your specification.
+        </p>
         <p>
           If you already have a tested formulation and only need production,{" "}
           <TextLink href="/contract-manufacturing">contract manufacturing</TextLink> may suit you
           better. Read{" "}
           <TextLink href="/resources/private-label-vs-contract-manufacturing">
             Private Label vs Contract Manufacturing
-          </TextLink>
-          .
+          </TextLink>{" "}
+          for a side-by-side comparison.
         </p>
       </ContentSection>
 
-      <ContentSection title="Frequently asked questions">
+      <ContentSection title="Frequently asked questions" tone="paper-alt">
         <FaqList
           items={[
             {
               q: "What is private label beverage manufacturing?",
               a: "A manufacturer produces a beverage that is sold under another business's brand.",
+            },
+            {
+              q: "What is the difference between private label and white label?",
+              a: "White label usually means the same existing product sold by several brands under their own labels. Private label is a beverage made for one brand to sell under its own name.",
             },
             {
               q: "Which beverages can I launch under my brand?",

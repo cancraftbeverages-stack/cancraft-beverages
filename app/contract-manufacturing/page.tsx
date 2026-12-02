@@ -19,10 +19,13 @@ import { pageMetadata } from "@/lib/seo";
 // setup (cans, line speed), "What can be included" (service scope), sample/trial and dispatch steps,
 // the sourcing FAQ, the per-project scope sentence, carbonated non-caffeinated scope, and the link to
 // the (held) contract manufacturing guide.
+// SEO Phase 2 (2026-12-02): title, H1 and three sections of GENERAL buyer guidance added (definitions,
+// what to prepare, questions to ask any manufacturer). They make no new statement about CanCraft; every
+// held item above is still omitted.
 export const metadata: Metadata = pageMetadata({
-  absoluteTitle: "Beverage Contract Manufacturing & Co-Packing | CanCraft",
+  absoluteTitle: "Beverage Contract Manufacturing & Co-Packing in India | CanCraft",
   description:
-    "Contract manufacturing and co-packing for beverage brands with their own formulation. FSSAI-licensed production in Hapur, Uttar Pradesh, for India.",
+    "Contract manufacturing, co-packing and third-party production for beverage brands with their own formulation. FSSAI-licensed production in Hapur, Uttar Pradesh.",
   path: "/contract-manufacturing",
 });
 
@@ -42,7 +45,7 @@ export default function ContractManufacturingPage() {
       />
       <PageHero
         eyebrow="Contract Manufacturing"
-        title="Beverage contract manufacturing and co-packing"
+        title="Beverage contract manufacturing and co-packing in India"
         supporting="You have the formulation. We produce it. CanCraft Beverages LLP offers contract manufacturing and co-packing from its FSSAI-licensed facility in Hapur, Uttar Pradesh."
         actions={<HeroCtas primary="contract" />}
       />
@@ -65,6 +68,13 @@ export default function ContractManufacturingPage() {
           packing a beverage the brand has formulated.{" "}
           <strong className="font-medium text-ink-950">Third-party manufacturing</strong> is the common
           Indian term for the same arrangement.
+        </p>
+        <p>
+          In every version the brand owns the product and sells it; the manufacturer makes it to an
+          agreed specification. What differs is how much of the work the manufacturer takes on beyond
+          production, so it is worth agreeing that scope in writing before the first run. If you do
+          not have a finished recipe yet, <TextLink href="/private-label">private label</TextLink> is
+          usually the better fit.
         </p>
       </ContentSection>
 
@@ -94,9 +104,44 @@ export default function ContractManufacturingPage() {
           Your formulation or full ingredient list, the target pack and volume, label status, launch
           date and sales channel.
         </p>
+        <p>The more of this you can share, the faster a manufacturer can tell you whether it can make your beverage:</p>
+        <BulletList
+          items={[
+            "Formulation: the recipe or full ingredient list, with quantities if you have them",
+            "Product type: carbonated or still, and whether it contains caffeine",
+            "Pack: the can or bottle size you have in mind, and how many units per case",
+            "Volume: what you expect to order for the first run and over the following months",
+            "Label: whether your artwork and label text are ready, or still being designed",
+            "Timing and channel: your planned launch date and where you will sell",
+          ]}
+        />
       </ContentSection>
 
-      <ContentSection title="Contract manufacturing or private label?" tone="paper-alt">
+      <ContentSection title="Questions to ask any contract manufacturer" tone="paper-alt">
+        <p>
+          Whoever you work with, these questions help you compare manufacturers and avoid surprises
+          later:
+        </p>
+        <BulletList
+          items={[
+            "Which beverage categories does your FSSAI licence cover, and does it cover mine?",
+            "Which pack formats and sizes can you fill?",
+            "Who owns the formulation, and is that written into the agreement?",
+            "Will you sign a confidentiality agreement before I share my recipe?",
+            "What is the minimum run, and how far ahead do I need to book production?",
+            "Which documents will you need from me, and which will you provide?",
+          ]}
+        />
+        <p>
+          For more on formulation ownership, read{" "}
+          <TextLink href="/resources/private-label-vs-contract-manufacturing">
+            Private Label vs Contract Manufacturing
+          </TextLink>
+          .
+        </p>
+      </ContentSection>
+
+      <ContentSection title="Contract manufacturing or private label?">
         <p>
           Want a beverage made under your own brand? See{" "}
           <TextLink href="/private-label">private label manufacturing</TextLink>, or read{" "}
@@ -107,9 +152,13 @@ export default function ContractManufacturingPage() {
         </p>
       </ContentSection>
 
-      <ContentSection title="Frequently asked questions">
+      <ContentSection title="Frequently asked questions" tone="paper-alt">
         <FaqList
           items={[
+            {
+              q: "What is third-party beverage manufacturing?",
+              a: "It is the common Indian term for having another company produce your beverage to your specification, under your brand. It means the same as contract manufacturing.",
+            },
             {
               q: "What's the difference between co-packing and contract manufacturing?",
               a: "Co-packing usually covers filling and packing a brand's own formulation. Contract manufacturing can include more of the production process.",
@@ -125,6 +174,10 @@ export default function ContractManufacturingPage() {
             {
               q: "What volumes can you handle?",
               a: "Share your planned volumes, and we'll confirm what's feasible.",
+            },
+            {
+              q: "What information do you need to review my product?",
+              a: "The details listed under \"What to prepare before you enquire\" above. You can send what you have through the project form and add the rest later.",
             },
           ]}
         />
