@@ -12,6 +12,7 @@ import { StepReview } from "@/components/forms/steps/StepReview";
 import { EnquirySuccess } from "@/components/forms/EnquirySuccess";
 import { EnquiryError } from "@/components/forms/EnquiryError";
 import { Button } from "@/components/ui/Button";
+import { privacyPolicy } from "@/content/privacyPolicy";
 import { validateEnquiry } from "@/lib/enquiry/validate";
 import { emptyEnquiryPayload } from "@/lib/enquiry/types";
 import { currentAttribution, noteFormStart } from "@/lib/attribution/browser";
@@ -299,6 +300,22 @@ export function EnquiryForm() {
           {/* Step change animation: app/globals.css .step-exit / .step-enter. */}
           <StepTransition step={currentStep} render={renderStep} />
         </div>
+
+        {isReview ? (
+          <p className="mt-8 text-sm leading-relaxed text-steel-600">
+            We use these details to reply to your enquiry. See our{" "}
+            {/* New tab: leaving this page would lose the answers. */}
+            <a
+              href={privacyPolicy.path}
+              target="_blank"
+              rel="noopener"
+              className="font-medium text-accent-600 underline underline-offset-4 hover:text-accent-500"
+            >
+              privacy policy<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            .
+          </p>
+        ) : null}
 
         <div
           aria-live="polite"

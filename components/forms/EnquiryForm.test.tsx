@@ -152,6 +152,19 @@ describe("EnquiryForm conversion tracking", () => {
     );
   });
 
+  it("links the privacy policy beside Submit, in a new tab so the answers are kept", async () => {
+    respond(200, { ok: true, id: "x" });
+    await render();
+    const links: (string | null)[] = [];
+    const policy = () => document.querySelector<HTMLAnchorElement>('form a[href="/privacy-policy"]');
+    const observer = new MutationObserver(() => links.push(policy()?.target ?? null));
+    expect(policy()).toBeNull();
+    observer.observe(document.body, { childList: true, subtree: true });
+    await completeAndSubmit();
+    observer.disconnect();
+    expect(links).toContain("_blank");
+  });
+
   it("HTTP 400: no enquiry_submit; the form shows the server's validation message", async () => {
     respond(400, { ok: false, errors: { "contact.email": "Enter a valid email address." } });
     await render();

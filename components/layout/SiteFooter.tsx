@@ -10,6 +10,7 @@ const beverageLinks = [
   { label: "Guides for founders", href: "/resources" },
 ];
 import { primaryNav, startProjectHref } from "@/content/navigation";
+import { privacyPolicy } from "@/content/privacyPolicy";
 import { Button } from "@/components/ui/Button";
 
 export function SiteFooter() {
@@ -95,6 +96,11 @@ export function SiteFooter() {
               <li>
                 <Link href="/contact" className="text-sm text-steel-300 hover:text-accent-500">
                   Contact
+                </Link>
+              </li>
+              <li>
+                <Link href={privacyPolicy.path} className="text-sm text-steel-300 hover:text-accent-500">
+                  Privacy Policy
                 </Link>
               </li>
             </ul>
