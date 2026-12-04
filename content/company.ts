@@ -57,9 +57,10 @@ export const company = {
     productionAreaSqm: 500,
   },
 
-  // NOT RENDERED on marketing pages (held: line speed conflicts with the licence's declared capacity;
-  // can sizes unverified). Kept because canSizesMl feeds the enquiry form's can-size option values,
-  // which are a stored data contract (see content/formContract.test.ts).
+  // canSizesMl: confirmed on 2026-12-03 and rendered on marketing pages (CAN_SIZES_TEXT). It also feeds the
+  // enquiry form's can-size option values, a stored data contract (see content/formContract.test.ts).
+  // lineCount and speedCansPerMinute are NOT RENDERED on the live service pages (held: line speed conflicts
+  // with the licence's declared capacity).
   productionLine: {
     lineCount: 1,
     speedCansPerMinute: 120,

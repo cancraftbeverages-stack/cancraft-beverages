@@ -3,6 +3,7 @@ import { PageHero } from "@/components/marketing/PageHero";
 import { FinalCTA } from "@/components/marketing/FinalCTA";
 import {
   BulletList,
+  CAN_SIZES_TEXT,
   ContentSection,
   FaqList,
   HeroCtas,
@@ -16,12 +17,15 @@ import { pageMetadata } from "@/lib/seo";
 
 // Copy source: CanCraft-SEO-Phase-2.1/05-contract-manufacturing.md — VERIFIED/GENERAL statements
 // plus the approved contract manufacturing and co-packing positioning. Held and omitted: production
-// setup (cans, line speed), "What can be included" (service scope), sample/trial and dispatch steps,
+// setup (line speed), "What can be included" (service scope), sample and dispatch steps,
 // the sourcing FAQ, the per-project scope sentence, carbonated non-caffeinated scope, and the link to
 // the (held) contract manufacturing guide.
 // SEO Phase 2 (2026-12-02): title, H1 and three sections of GENERAL buyer guidance added (definitions,
 // what to prepare, questions to ask any manufacturer). They make no new statement about CanCraft; every
 // held item above is still omitted.
+// Offer update (2026-12-04): can sizes (Growth OS fact A7) and trial batches (A12) added after Gaurav
+// confirmed them on 2026-12-03. Still omitted: which beverage runs in which size (B9), minimum order (B5),
+// lead time (B6), line speed (B2), regulatory support and who carries out each service (B11).
 export const metadata: Metadata = pageMetadata({
   absoluteTitle: "Beverage Contract Manufacturing & Co-Packing in India | CanCraft",
   description:
@@ -84,6 +88,7 @@ export default function ContractManufacturingPage() {
           <TextLink href="/beverages/carbonated">Carbonated beverages</TextLink> ·{" "}
           <TextLink href="/beverages/non-carbonated">Non-carbonated beverages</TextLink>
         </p>
+        <p>Our line fills cans in four sizes: {CAN_SIZES_TEXT}.</p>
       </ContentSection>
 
       <ContentSection title="How it works" tone="paper-alt">
@@ -94,6 +99,7 @@ export default function ContractManufacturingPage() {
               body: "and product specification (under NDA if you prefer).",
             },
             { title: "Feasibility review", body: "against our licensed categories and production setup." },
+            { title: "Trial batch", body: "you can check the product before a full production run." },
             { title: "Production", body: "in Hapur, Uttar Pradesh." },
           ]}
         />
@@ -170,6 +176,14 @@ export default function ContractManufacturingPage() {
             {
               q: "Is your facility FSSAI licensed?",
               a: "Yes. CanCraft Beverages LLP holds an FSSAI State licence for beverage manufacturing.",
+            },
+            {
+              q: "Which can sizes can you fill?",
+              a: `${CAN_SIZES_TEXT}. The right size depends on your product, so tell us what you have in mind.`,
+            },
+            {
+              q: "Can I start with a trial batch?",
+              a: "Yes. We support trial batches before a full production run.",
             },
             {
               q: "What volumes can you handle?",
