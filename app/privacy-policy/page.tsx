@@ -78,7 +78,7 @@ export default function PrivacyPolicyPage() {
         <PageShell>
           <div className="max-w-3xl space-y-12 text-base leading-relaxed text-steel-600 sm:text-lg">
             <div className="space-y-4">
-              {privacyPolicy.lastUpdated ? <p>Last updated: {privacyPolicy.lastUpdated}</p> : null}
+              <p>Last updated: {privacyPolicy.lastUpdated}</p>
               <p>
                 This policy covers www.cancraftbeverages.com and the emails, calls and messages you exchange
                 with {company.legalName} (&ldquo;CanCraft&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) about an
