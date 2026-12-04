@@ -1,48 +1,36 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/marketing/PageHero";
-import { FinalCTA } from "@/components/marketing/FinalCTA";
-import { Button } from "@/components/ui/Button";
-import { ContentSection, TextLink } from "@/components/marketing/ContentBlocks";
+import { InfinityLanding } from "@/components/infinity/InfinityLanding";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { company } from "@/content/company";
 import { pageMetadata } from "@/lib/seo";
 
-// Held page: brand name only. No product descriptor (caffeinated-beverage naming needs legal
-// clearance), no production, availability or "proof" claims, and no placeholder media until
-// production evidence and approved product imagery exist. Route kept live (footer link) with
-// `noindex, follow` and excluded from the sitemap (approved holding-page decision).
-export const metadata: Metadata = pageMetadata({
-  absoluteTitle: "INFINITY | A CanCraft Beverages Brand",
+const base = pageMetadata({
+  absoluteTitle: "INFINITY BOOST CLASSIC Energy Drink, 250 ml | CanCraft",
   description:
-    "INFINITY is a beverage brand from CanCraft Beverages LLP, an FSSAI-licensed beverage manufacturer in Hapur, Uttar Pradesh.",
-  path: "/infinity",
+    "Meet INFINITY BOOST CLASSIC, the 250 ml energy drink in the blue and silver can from CanCraft Beverages LLP. See the can and enquire about distribution.",
+  path: company.ownBrand.href,
+  // Not in search or in app/sitemap.ts until release. To open it: remove this line and add the sitemap entry.
   noindex: true,
 });
+
+const shareImage = {
+  url: "/media/infinity/infinity-share.jpg",
+  width: 1200,
+  height: 630,
+  alt: "INFINITY BOOST: man on city steps holding up the blue and silver can",
+};
+
+export const metadata: Metadata = {
+  ...base,
+  openGraph: { ...base.openGraph, images: [shareImage] },
+  twitter: { ...base.twitter, images: [shareImage] },
+};
 
 export default function InfinityPage() {
   return (
     <>
-      <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "INFINITY", path: "/infinity" }]} />
-      <PageHero
-        eyebrow="A CanCraft Brand"
-        title={company.ownBrand.name}
-        supporting={`${company.ownBrand.name} is a CanCraft brand.`}
-        actions={
-          <Button href="/start-your-project?enquiry=infinity" size="lg">
-            Enquire About {company.ownBrand.name}
-          </Button>
-        }
-      />
-
-      <ContentSection title="About CanCraft Beverages">
-        <p>
-          CanCraft Beverages LLP is an FSSAI-licensed beverage manufacturer in Hapur, Uttar Pradesh.
-          Read about <TextLink href="/private-label">private label beverage manufacturing</TextLink> or{" "}
-          <TextLink href="/contract-manufacturing">contract manufacturing and co-packing</TextLink>.
-        </p>
-      </ContentSection>
-
-      <FinalCTA />
+      <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "INFINITY", path: company.ownBrand.href }]} />
+      <InfinityLanding />
     </>
   );
 }

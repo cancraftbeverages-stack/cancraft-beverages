@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileUtilityBar } from "@/components/layout/MobileUtilityBar";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -88,10 +89,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <SiteHeader />
+        <SiteChrome>
+          <SiteHeader />
+        </SiteChrome>
         <main id="main-content">{children}</main>
-        <SiteFooter />
-        <MobileUtilityBar />
+        <SiteChrome>
+          <SiteFooter />
+          <MobileUtilityBar />
+        </SiteChrome>
         <AttributionCapture />
         <GoogleAnalytics measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
       </body>
