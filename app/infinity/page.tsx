@@ -9,7 +9,7 @@ const base = pageMetadata({
   description:
     "Meet INFINITY BOOST CLASSIC, the 250 ml energy drink in the blue and silver can from CanCraft Beverages LLP. See the can and enquire about distribution.",
   path: company.ownBrand.href,
-  // Not in search or in app/sitemap.ts until release. To open it: remove this line and add the sitemap entry.
+  // Not in search or in app/sitemap.ts. To open it: remove this line and add the sitemap entry.
   noindex: true,
 });
 

@@ -38,6 +38,8 @@ const BANNED = [
 const ALLOW = [
   // Enquiry form intake option labels — part of the stored data contract (content/formContract.test.ts).
   { page: "/start-your-project", ids: ["energy-drink", "unlicensed-categories", "can-sizes"] },
+  // INFINITY brand page: approved product descriptor. Every other rule still applies to it.
+  { page: "/infinity", ids: ["energy-drink"] },
   // Existing category routes: their own (unchanged) name appears as the page heading/title only.
   { pagePrefix: "/beverages/", ids: ["unlicensed-categories"], held: true },
 ];
