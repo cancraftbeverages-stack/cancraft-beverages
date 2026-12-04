@@ -3,6 +3,7 @@ import { PageHero } from "@/components/marketing/PageHero";
 import { FinalCTA } from "@/components/marketing/FinalCTA";
 import {
   BulletList,
+  CAN_SIZES_TEXT,
   ContentSection,
   FaqList,
   HeroCtas,
@@ -16,11 +17,14 @@ import { pageMetadata } from "@/lib/seo";
 
 // Copy source: CanCraft-SEO-Phase-2.1/04-private-label.md — VERIFIED/GENERAL statements plus the
 // approved private-label positioning. Held and omitted: "Two ways to start" (engagement models),
-// packaging/cans, trial batches, formulation/sample and dispatch steps, "What you own and decide"
+// formulation/sample and dispatch steps, "What you own and decide"
 // (labelling review), formulation-development and ownership FAQs, carbonated non-caffeinated scope.
 // SEO Phase 2 (2026-12-02): two sections of GENERAL buyer guidance added (private label vs white label
 // vs contract manufacturing; what to have ready) and one general FAQ. They make no new statement about
 // CanCraft; every held item above is still omitted.
+// Offer update (2026-12-04): can sizes (Growth OS fact A7) and trial batches (A12) added after Gaurav
+// confirmed them on 2026-12-03. Still omitted: which beverage runs in which size (B9), minimum order (B5),
+// lead time (B6), line speed (B2), regulatory support and who carries out each service (B11).
 export const metadata: Metadata = pageMetadata({
   absoluteTitle: "Private Label Beverage Manufacturer in India | CanCraft",
   description:
@@ -65,6 +69,7 @@ export default function PrivateLabelPage() {
           <TextLink href="/beverages/carbonated">Carbonated beverages</TextLink> ·{" "}
           <TextLink href="/beverages/non-carbonated">Non-carbonated beverages</TextLink>
         </p>
+        <p>Our line fills cans in four sizes: {CAN_SIZES_TEXT}.</p>
       </ContentSection>
 
       <ContentSection title="How a private label project runs">
@@ -77,6 +82,10 @@ export default function PrivateLabelPage() {
             {
               title: "Feasibility review",
               body: "against our licensed categories and production setup.",
+            },
+            {
+              title: "Trial batch",
+              body: "you can test the product before a full production run.",
             },
             {
               title: "Production",
@@ -137,6 +146,14 @@ export default function PrivateLabelPage() {
             {
               q: "Which beverages can I launch under my brand?",
               a: "Carbonated caffeinated, non-carbonated caffeinated and non-carbonated water-based beverages are covered by our FSSAI licence.",
+            },
+            {
+              q: "Which can sizes can you fill?",
+              a: `${CAN_SIZES_TEXT}. The right size depends on your product, so tell us what you have in mind.`,
+            },
+            {
+              q: "Can I start with a trial batch?",
+              a: "Yes. We support trial batches, so you can check the product before you commit to a full production run.",
             },
             {
               q: "What volumes do you take on?",

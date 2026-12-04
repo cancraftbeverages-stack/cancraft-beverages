@@ -115,6 +115,11 @@ export function LicensedCategoryList() {
   return <BulletList items={[...company.fssai.licensedCategories]} />;
 }
 
+const canSizes = company.productionLine.canSizesMl.map((ml) => `${ml} ml`);
+
+/** "185 ml, 250 ml, 330 ml and 500 ml": the confirmed can sizes (content/company.ts), for running text; number and unit stay on one line. */
+export const CAN_SIZES_TEXT = `${canSizes.slice(0, -1).join(", ")} and ${canSizes[canSizes.length - 1]}`;
+
 /** Private label vs contract manufacturing comparison (copy from Phase 2.1 home page). */
 export function ServiceComparison() {
   const rows: { label: string; pl: ReactNode; cm: ReactNode }[] = [
